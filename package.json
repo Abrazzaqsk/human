@@ -45,10 +45,10 @@
     "url": "git+https://github.com/vladmandic/human.git"
   },
   "scripts": {
-    "start": "node --no-warnings demo/nodejs/node.js",
-    "dev": "build --profile development",
+    "start": "node init && node --no-warnings demo/nodejs/node.js",
+    "dev": "node init && build --profile development",
     "clean": "build --profile clean",
-    "build": "rimraf test/build.log && node build.js",
+    "build": "node init && rimraf test/build.log && node build.js",
     "test": "node --no-warnings --unhandled-rejections=strict --trace-uncaught test/node.js",
     "lint": "eslint *.json *.js src demo test models wiki",
     "scan": "npx auditjs@latest ossi --dev --quiet"
